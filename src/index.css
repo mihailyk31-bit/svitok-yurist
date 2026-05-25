@@ -1,0 +1,85 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Theme tokens ─────────────────────────────────────────────── */
+  /* RGB variants power Tailwind's /opacity modifier (bg-base/50 etc.) */
+
+  :root {
+    --color-base:          #0F1117;
+    --color-card:          #1A1D27;
+    --color-border:        #2A2D37;
+    --color-primary:       #E4E4E7;
+    --color-secondary:     #71717A;
+
+    --color-base-rgb:      15, 17, 23;
+    --color-card-rgb:      26, 29, 39;
+    --color-border-rgb:    42, 45, 55;
+    --color-primary-rgb:   228, 228, 231;
+    --color-secondary-rgb: 113, 113, 122;
+
+    --shimmer-base:        #1A1D27;
+    --shimmer-shine:       #252836;
+  }
+
+  html.light {
+    --color-base:          #F8F9FA;
+    --color-card:          #FFFFFF;
+    --color-border:        #E4E4E7;
+    --color-primary:       #111827;
+    --color-secondary:     #6B7280;
+
+    --color-base-rgb:      248, 249, 250;
+    --color-card-rgb:      255, 255, 255;
+    --color-border-rgb:    228, 228, 231;
+    --color-primary-rgb:   17, 24, 39;
+    --color-secondary-rgb: 107, 114, 128;
+
+    --shimmer-base:        #F0F1F3;
+    --shimmer-shine:       #FAFAFA;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background-color: var(--color-base);
+    color: var(--color-primary);
+    font-family: 'Satoshi', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body { margin: 0; }
+
+  /* Thin scrollbar */
+  ::-webkit-scrollbar        { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: var(--color-border); border-radius: 2px; }
+}
+
+/* AI badge inner — gradient border technique needs exact bg match */
+.ai-badge-inner { background: var(--color-base); }
+
+@layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-shine) 50%, var(--shimmer-base) 75%);
+    background-size: 400% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+
+  .data-row {
+    @apply flex items-center justify-between py-2 border-b border-border/40 last:border-0;
+  }
+  .stat-value  { @apply font-mono text-sm tabular-nums; }
+  .stat-label  { @apply text-[10px] font-medium uppercase tracking-widest text-secondary; }
+
+  /* CTA gradient — uses CSS var so it adapts to both themes */
+  .cta-fade {
+    background: linear-gradient(to bottom, transparent, var(--color-base));
+  }
+}
